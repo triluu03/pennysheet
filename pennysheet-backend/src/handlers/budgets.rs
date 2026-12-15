@@ -180,9 +180,10 @@ pub async fn reset_budget_handler(
 
     match reset_budget(&state.db, new_start, budget_type).await? {
         ResetBudgetOutcome::Reset => Ok((StatusCode::ACCEPTED, "Budget reset!".to_string())),
-        ResetBudgetOutcome::NotStarted => {
-            Ok((StatusCode::OK, "Budget period has not started yet".to_string()))
-        },
+        ResetBudgetOutcome::NotStarted => Ok((
+            StatusCode::OK,
+            "Budget period has not started yet".to_string(),
+        )),
     }
 }
 

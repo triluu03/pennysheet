@@ -40,8 +40,10 @@ use service::services::transactions::{
     pivot_expenses,
     update_transaction_note,
 };
-use std::str::FromStr;
-use std::sync::Arc;
+use std::{
+    str::FromStr,
+    sync::Arc,
+};
 use tracing::{
     info,
     instrument,
@@ -481,7 +483,8 @@ mod tests {
         .await;
         assert!(
             response2.is_ok(),
-            "second import request after failure must be accepted (aggregate is not stuck in retry)"
+            "second import request after failure must be accepted (aggregate is not stuck in \
+             retry)"
         );
     }
 

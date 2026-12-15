@@ -537,7 +537,10 @@ mod tests {
     #[test]
     fn time_in_window_afternoon_status_window() {
         let at_afternoon = NaiveTime::from_hms_opt(15, 30, 0).unwrap();
-        assert!(time_in_window(at_afternoon, AFTERNOON_STATUS_SCHEDULED_TIME));
+        assert!(time_in_window(
+            at_afternoon,
+            AFTERNOON_STATUS_SCHEDULED_TIME
+        ));
 
         let afternoon_boundary = NaiveTime::from_hms_opt(15, 34, 59).unwrap();
         assert!(time_in_window(
@@ -546,7 +549,10 @@ mod tests {
         ));
 
         let afternoon_out = NaiveTime::from_hms_opt(15, 35, 0).unwrap();
-        assert!(!time_in_window(afternoon_out, AFTERNOON_STATUS_SCHEDULED_TIME));
+        assert!(!time_in_window(
+            afternoon_out,
+            AFTERNOON_STATUS_SCHEDULED_TIME
+        ));
 
         let past_window = NaiveTime::from_hms_opt(15, 36, 0).unwrap();
         assert!(!time_in_window(

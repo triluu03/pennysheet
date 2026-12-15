@@ -10,11 +10,11 @@ use infra::{
     create_user_setting,
     delete_user_setting,
     get_user_settings,
+    projections::{
+        self,
+        AutoUserSettingTrait,
+    },
     update_user_setting,
-};
-use infra::projections::{
-    self,
-    AutoUserSettingTrait,
 };
 use tracing::{
     info,
@@ -90,7 +90,15 @@ pub async fn update_setting(
     category: Option<TransactionCategory>,
     classification: Option<TransactionClassification>,
 ) -> Result<()> {
-    update_user_setting(db, setting_id, priority, regex_rule, category, classification).await?;
+    update_user_setting(
+        db,
+        setting_id,
+        priority,
+        regex_rule,
+        category,
+        classification,
+    )
+    .await?;
     tokio::spawn(apply_user_settings_to_projections(db.clone()));
     Ok(())
 }

@@ -587,9 +587,11 @@ mod tests {
             continuation_key: None,
         };
 
-        assert!(injector
-            .inject_transaction_events(response, TEST_ASPSP_NAME)
-            .is_err());
+        assert!(
+            injector
+                .inject_transaction_events(response, TEST_ASPSP_NAME)
+                .is_err()
+        );
     }
 
     /// A matching failure clears the pending request so the injector cannot re-init.

@@ -291,9 +291,7 @@ mod tests {
         errors::DomainError,
         events::{
             Event,
-            transactions::{
-                ImportStatusData,
-            },
+            transactions::ImportStatusData,
         },
     };
 
