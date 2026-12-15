@@ -326,6 +326,7 @@ async fn fail_import(
     let failed_event = Event::ImportTransactionsFailed(ImportStatusData {
         request_id,
         session_id,
+        failure_reason: Some(format!("{context}: {error}")),
     });
     if let Err(error) = append_event_to_db(db, failed_event).await {
         error!(

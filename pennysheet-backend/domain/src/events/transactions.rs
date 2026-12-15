@@ -34,6 +34,8 @@ impl ImportRequestData {
 pub struct ImportStatusData {
     pub request_id: Uuid,
     pub session_id: i64,
+    #[serde(default)]
+    pub failure_reason: Option<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -135,6 +137,7 @@ mod tests {
     use uuid::Uuid;
 
     use super::{
+        ImportStatusData,
         NAMESPACE_TRANSACTION_DATA,
         TransactionData,
     };
@@ -353,5 +356,28 @@ mod tests {
             .expect("sample transaction has valid fields")
             .get_transaction_id();
         assert_ne!(base, changed);
+    }
+
+    /// `failure_reason` survives a serde round-trip.
+    #[test]
+    fn import_status_data_serde_round_trip_preserves_failure_reason() {
+        let data = ImportStatusData {
+            request_id: Uuid::new_v4(),
+            session_id: 1,
+            failure_reason: Some("x".to_string()),
+        };
+        let json = serde_json::to_string(&data).expect("serialize ImportStatusData");
+        let round_tripped: ImportStatusData =
+            serde_json::from_str(&json).expect("deserialize ImportStatusData");
+        assert_eq!(round_tripped, data);
+    }
+
+    /// A persisted event without `failure_reason` still deserializes to `None`.
+    #[test]
+    fn import_status_data_deserializes_without_failure_reason() {
+        let json = r#"{"request_id":"00000000-0000-0000-0000-000000000000","session_id":1}"#;
+        let data: ImportStatusData = serde_json::from_str(json)
+            .expect("deserialize ImportStatusData without failure_reason");
+        assert_eq!(data.failure_reason, None);
     }
 }

@@ -206,6 +206,7 @@ mod tests {
             Event::ImportTransactionsCompleted(ImportStatusData {
                 request_id,
                 session_id: 1,
+                failure_reason: None,
             }),
         ];
         assert!(matches!(
@@ -227,11 +228,13 @@ mod tests {
             Event::ImportTransactionsCompleted(ImportStatusData {
                 request_id: Uuid::new_v4(),
                 session_id: 1,
+                failure_reason: None,
             }),
             // A completion for an unrelated request must not clear our pending state.
             Event::ImportTransactionsCompleted(ImportStatusData {
                 request_id,
                 session_id: 2,
+                failure_reason: None,
             }),
         ];
         assert!(TransactionProcessManager::new(1, &events).is_ok());
@@ -262,6 +265,7 @@ mod tests {
         let manager = manager.apply(&Event::ImportTransactionsCompleted(ImportStatusData {
             request_id,
             session_id,
+            failure_reason: None,
         }));
         assert!(matches!(
             manager.create_gateway_command(),
@@ -383,6 +387,7 @@ mod tests {
             Event::ImportTransactionsFailed(ImportStatusData {
                 request_id,
                 session_id,
+                failure_reason: None,
             }),
         ];
         assert!(matches!(
@@ -402,6 +407,7 @@ mod tests {
             Event::ImportTransactionsFailed(ImportStatusData {
                 request_id: Uuid::new_v4(),
                 session_id: 1,
+                failure_reason: None,
             }),
         ];
         assert!(TransactionProcessManager::new(session_id, &events).is_ok());
@@ -411,6 +417,7 @@ mod tests {
             Event::ImportTransactionsFailed(ImportStatusData {
                 request_id,
                 session_id: 2,
+                failure_reason: None,
             }),
         ];
         assert!(TransactionProcessManager::new(session_id, &events).is_ok());

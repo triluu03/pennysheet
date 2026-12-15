@@ -369,6 +369,7 @@ mod tests {
         let completed = Event::ImportTransactionsCompleted(ImportStatusData {
             request_id,
             session_id: 1,
+            failure_reason: None,
         });
         let aggregate = aggregate.apply(&completed);
 
@@ -398,6 +399,7 @@ mod tests {
         let failed = Event::ImportTransactionsFailed(ImportStatusData {
             request_id,
             session_id: 1,
+            failure_reason: None,
         });
         let aggregate = aggregate.apply(&failed);
 
@@ -428,6 +430,7 @@ mod tests {
         let completed = Event::ImportTransactionsCompleted(ImportStatusData {
             request_id: Uuid::new_v4(),
             session_id: 2,
+            failure_reason: None,
         });
         let aggregate = aggregate.apply(&completed);
 
@@ -452,6 +455,7 @@ mod tests {
         let completed = Event::ImportTransactionsCompleted(ImportStatusData {
             request_id,
             session_id: 1,
+            failure_reason: None,
         });
 
         let aggregate = CoreAggregate::new(&[]).multi_apply(&[requested, completed]);

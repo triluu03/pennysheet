@@ -157,6 +157,7 @@ impl EventInjector {
                     )
                 })?,
                 session_id: self.session_id,
+                failure_reason: None,
             })
         };
 
@@ -349,6 +350,7 @@ mod tests {
             Event::ImportTransactionsCompleted(ImportStatusData {
                 request_id,
                 session_id,
+                failure_reason: None,
             }),
         ];
         let result = EventInjector::new(session_id, &events);
@@ -366,10 +368,12 @@ mod tests {
             Event::ImportTransactionsCompleted(ImportStatusData {
                 request_id: Uuid::new_v4(),
                 session_id,
+                failure_reason: None,
             }),
             Event::ImportTransactionsCompleted(ImportStatusData {
                 request_id,
                 session_id: 2,
+                failure_reason: None,
             }),
         ];
         assert!(EventInjector::new(session_id, &events).is_ok());
@@ -604,6 +608,7 @@ mod tests {
             Event::ImportTransactionsFailed(ImportStatusData {
                 request_id,
                 session_id,
+                failure_reason: None,
             }),
         ];
         assert!(matches!(
@@ -623,6 +628,7 @@ mod tests {
             Event::ImportTransactionsFailed(ImportStatusData {
                 request_id: Uuid::new_v4(),
                 session_id,
+                failure_reason: None,
             }),
         ];
         assert!(EventInjector::new(session_id, &events).is_ok());
@@ -632,6 +638,7 @@ mod tests {
             Event::ImportTransactionsFailed(ImportStatusData {
                 request_id,
                 session_id: 2,
+                failure_reason: None,
             }),
         ];
         assert!(EventInjector::new(session_id, &events).is_ok());
