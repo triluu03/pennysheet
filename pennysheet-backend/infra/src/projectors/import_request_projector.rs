@@ -83,6 +83,7 @@ impl ProjectorTrait for ImportRequestProjector {
                     txn,
                     data.request_id,
                     ImportRequestStatus::Succeeded,
+                    None,
                 )
                 .await
             },
@@ -91,6 +92,7 @@ impl ProjectorTrait for ImportRequestProjector {
                     txn,
                     data.request_id,
                     ImportRequestStatus::Failed,
+                    data.failure_reason.clone(),
                 )
                 .await
             },

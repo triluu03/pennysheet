@@ -21,6 +21,10 @@ uuid = { workspace = true }
 regex = { workspace = true }
 schemars = { version = "1.2.2", optional = true }
 
+[dev-dependencies]
+sea-orm = { workspace = true, features = ["sqlx-sqlite"] }
+tokio = { version = "1.52.3", features = ["full"] }
+
 [lints]
 workspace = true
 

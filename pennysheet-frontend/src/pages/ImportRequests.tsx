@@ -19,7 +19,8 @@ const TABLE_COLUMNS: TableColumn<keyof ImportRequestsMetadata>[] = [
   { key: "session_name", label: "Session" },
   { key: "start_date", label: "Start Date" },
   { key: "end_date", label: "End Date" },
-  { key: "status", label: "Status", colorMap: IMPORT_REQUEST_STATUS_COLORS }
+  { key: "status", label: "Status", colorMap: IMPORT_REQUEST_STATUS_COLORS },
+  { key: "failure_reason", label: "Failure Reason" }
 ];
 
 /**

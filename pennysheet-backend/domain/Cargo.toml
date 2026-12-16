@@ -14,6 +14,9 @@ strum = { workspace = true }
 tracing = { workspace = true }
 uuid = { workspace = true }
 
+[dev-dependencies]
+serde_json = { workspace = true }
+
 [features]
 default = []
 sea-orm-support = ["dep:sea-orm", "dep:serde_json"]
