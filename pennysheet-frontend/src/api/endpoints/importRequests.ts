@@ -7,6 +7,7 @@ export interface ImportRequestsMetadata {
   start_date: Date;
   end_date: Date;
   status: "PENDING" | "FAILED" | "SUCCEEDED";
+  failure_reason: string | null;
 }
 
 /**
